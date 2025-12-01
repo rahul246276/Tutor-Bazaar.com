@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tutor Bazaar - Find the Best Tutors & Students</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo stacked-logo">
+                <img src="Tutor Bazar Logo.png" alt="Tutor Bazaar Logo" class="main-logo" />
+                <span class="logo-text">Tutor Bazaar</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html#home" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="index.html#features" class="nav-link">Features</a></li>
+                    <li><a href="index.html#membership" class="nav-link">Membership</a></li>
+                    <li><a href="index.html#subjects" class="nav-link">Subjects</a></li>
+                    <li><a href="index.html#testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                    <li class="nav-dropdown">
+                        <button class="nav-link dropbtn" id="moreDropBtn" aria-haspopup="true" aria-expanded="false">
+                            More <i class="fas fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown" id="moreDropdown" aria-label="More menu">
+                            <li><a href="about.html#story">Our Story</a></li>
+                            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                            <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="scrollToSection('contact')"><i class="fas fa-search"></i> Find Tutor</button>
+                <button class="mobile-menu" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main>
+        <section id="home" class="hero">
+            <div class="container hero-container">
+                <div class="hero-text">
+                    <h1 class="hero-title">Find the Perfect <span class="highlight">Tutor</span> for Your Success</h1>
+                    <p class="hero-subtitle">Connecting qualified teachers with students for both online and offline home tuition classes. Quality education at your fingertips with Tutor Bazaar.</p>
+
+                    <div class="hero-ctas">
+                        <a class="btn btn-primary" href="#contact"><i class="fas fa-search"></i> Find a Tutor</a>
+                        <a class="btn btn-secondary" href="#contact"><i class="fas fa-chalkboard-teacher"></i> Become a Tutor</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <h3 data-target="500">500+</h3>
+                            <p>Verified Tutors</p>
+                        </div>
+                        <div class="stat">
+                            <h3 data-target="2000">2000+</h3>
+                            <p>Happy Students</p>
+                        </div>
+                        <div class="stat">
+                            <h3 data-target="50">100+</h3>
+                            <p>Subjects</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="hero-image">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Online Classes</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-home"></i>
+                        <span>Home Tuition</span>
+                    </div>
+                    <div class="floating-card card-3">
+        
+                        <i class="fas fa-star"></i>
+                        <span>Rated 4.9/5</span>
+                        
+                    </div> -->
+
+                    <div class="image-placeholder">
+                        <i class="fas fa-users"></i>
+                        <p>Join Our Learning Community</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Search -->
+        <section class="search-cta section" aria-label="Quick search tutors">
+            <div class="container">
+                <div class="search-grid">
+                    <div class="search-left">
+                        <h2>Quickly find tutors near you</h2>
+                        <p>Search by subject, location and mode — try it now.</p>
+                    </div>
+                    <div class="search-right">
+                        <form id="searchForm" onsubmit="handleSearch(event)">
+                            <input type="text" id="searchSubject" placeholder="Subject (e.g., Mathematics)" />
+                            <input type="text" id="searchLocation" placeholder="Location (e.g., New Delhi)" />
+                            <select id="searchMode">
+                                <option value="any">Mode: Any</option>
+                                <option value="online">Online</option>
+                                <option value="offline">Offline</option>
+                            </select>
+                            <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i> Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About summary (homepage) -->
+        <section id="about-summary" class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Story</h2>
+                    <p class="section-subtitle">Tutor Bazaar began with a simple idea — to bridge the gap between students and quality education. We make learning personal, powerful, and accessible to everyone.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="features section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose Tutor Bazaar?</h2>
+                    <p class="section-subtitle">We provide the best learning experience for students and teaching opportunities for tutors</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-user-check"></i></div>
+                        <h3>Verified Teachers</h3>
+                        <p>All our tutors are verified & reviewed for safety and quality.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-laptop-house"></i></div>
+                        <h3>Online & Offline</h3>
+                        <p>Choose between interactive online classes or home tuition.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+                        <h3>All Subjects</h3>
+                        <p>From Math to Music — expert tutors for all topics.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                        <h3>Flexible Timing</h3>
+                        <p>Schedule classes at times that suit you.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-rupee-sign"></i></div>
+                        <h3>Affordable Pricing</h3>
+                        <p>Multiple pricing tiers and trial sessions available.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                        <h3>24/7 Support</h3>
+                        <p>Support whenever you need help or guidance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership Plans (NEW) -->
+        <section id="membership" class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Membership Plans</h2>
+            <p class="section-subtitle">Choose a plan that matches your goals — verified leads, priority support, and zero commission options.</p>
+        </div>
+
+        <div class="membership-grid">
+
+            <!-- Silver -->
+            <div class="membership-card silver">
+                <div class="plan-header">
+                    <h3>SILVER</h3>
+                </div>
+                <ul class="plan-features">
+                    <li>• 20 Student Enquiries</li>
+                    <li>• 5 months validity</li>
+                    <li>• SMS and Email Alerts</li>
+                    <li>• No commission from tutor fee</li>
+                    <li>• Dedicated customer support</li>
+                </ul>
+
+                <div class="plan-price">
+                    <div class="price-box">₹ 3,999</div>
+                    <div class="price-duration">5 MONTHS</div>
+                </div>
+
+                <a href="#contact" class="plan-btn">Buy Now</a>
+            </div>
+
+            <!-- Gold -->
+            <div class="membership-card gold featured">
+                <div class="plan-header">
+                    <h3>GOLD</h3>
+                </div>
+                <ul class="plan-features">
+                    <li>• 30 Student Enquiries</li>
+                    <li>• 5 months validity</li>
+                    <li>• Enquiry Alerts via Email/SMS</li>
+                    <li>• Dedicated customer support</li>
+                    <li>• High response</li>
+                </ul>
+
+                <div class="plan-price">
+                    <div class="price-box">₹ 5,999</div>
+                    <div class="price-duration">5 MONTHS</div>
+                </div>
+
+                <a href="#contact" class="plan-btn">Buy Now</a>
+            </div>
+
+            <!-- Platinum -->
+            <div class="membership-card platinum">
+                <div class="plan-header">
+                    <h3>PLATINUM</h3>
+                </div>
+                <ul class="plan-features">
+                    <li>• 40 Student Enquiries</li>
+                    <li>• 5 months validity</li>
+                    <li>• Enquiry Alerts via Email/SMS</li>
+                    <li>• High response</li>
+                    <li>• No commission from tutor</li>
+                </ul>
+
+                <div class="plan-price">
+                    <div class="price-box">₹ 8,999</div>
+                    <div class="price-duration">5 MONTHS</div>
+                </div>
+
+                <a href="#contact" class="plan-btn">Buy Now</a>
+            </div>
+
+            <!-- Diamond -->
+            <div class="membership-card diamond">
+                <div class="plan-header">
+                    <h3>DIAMOND</h3>
+                </div>
+                <ul class="plan-features">
+                    <li>• 50 Student Enquiries</li>
+                    <li>• 5 months validity</li>
+                    <li>• Enquiry Alerts via Email/SMS</li>
+                    <li>• High response</li>
+                    <li>• Free Ads of your profile & Zero Competition Leads</li>
+                </ul>
+
+                <div class="plan-price">
+                    <div class="price-box">₹ 15,999</div>
+                    <div class="price-duration">5 MONTHS</div>
+                </div>
+
+                <a href="#contact" class="plan-btn">Buy Now</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+        <!-- Subjects -->
+        <section id="subjects" class="subjects section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Popular Subjects</h2>
+                    <p class="section-subtitle">A wide range of subjects and levels</p>
+                </div>
+
+                <div class="subjects-grid">
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-calculator"></i></div>
+                        <h3>Mathematics</h3>
+                        <p>Algebra, Geometry, Calculus, Statistics</p>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-flask"></i></div>
+                        <h3>Science</h3>
+                        <p>Physics, Chemistry, Biology</p>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-language"></i></div>
+                        <h3>Languages</h3>
+                        <p>English, Hindi, French, Spanish</p>
+                    </div>
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-language"></i></div>
+                        <h3>All Subject </h3>
+                        <p>LKG to Masters — All Subjects </p>
+                    </div>
+
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h3>Computer Science</h3>
+                        <p>Programming, Web Dev, Data Science,AI </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="testimonials section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>What Our Community Says</h2>
+                    <p class="section-subtitle">Feedback from students and tutors</p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial">
+                        <div class="testimonial-content">"My son's grades in math improved from C to A after weekly sessions."</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar"><i class="fas fa-user-graduate"></i></div>
+                            <div class="author-info">
+                                <h4>Aditi Verma</h4>
+                                <p>Student</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-content">"As a tutor, the platform helped me find students consistently."</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar"><i class="fas fa-chalkboard-teacher"></i></div>
+                            <div class="author-info">
+                                <h4>Mr. David Chen</h4>
+                                <p>Tutor</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial">
+                        <div class="testimonial-content">"I took group classes for coding and felt supported by excellent instructors."</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar"><i class="fas fa-laptop-code"></i></div>
+                            <div class="author-info">
+                                <h4>Rohan Patel</h4>
+                                <p>Student</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta section">
+            <div class="container">
+                <h2>Ready to Start Your Learning Journey?</h2>
+                <p>Join thousands of students who have found their perfect tutor through Tutor Bazaar.</p>
+                <a class="btn btn-accent" href="#contact"><i class="fas fa-search"></i> Find Your Tutor Now</a>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p class="section-subtitle">Have questions? Get in touch</p>
+                </div>
+
+                <div class="contact-container">
+                    <div class="contact-form">
+                        <h3>Send us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="name">Full Name *</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="interest">I am interested as: *</label>
+                                    <select id="interest" name="interest" required>
+                                        <option value="">Select an option</option>
+                                        <option value="student">Student looking for tutor</option>
+                                        <option value="teacher">Teacher looking for students</option>
+                                        <option value="parent">Parent looking for tutor</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="subject">Subject/Class Needed</label>
+                                    <input type="text" id="subject" name="subject" placeholder="e.g., Mathematics Class 10">
+                                </div>
+
+                                <div class="form-group full">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" name="message" rows="5" placeholder="Tell us about your requirements..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-paper-plane"></i> Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <aside class="contact-info">
+                        <h3>Contact Information</h3>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-details">
+                                <h4>Our Office</h4>
+                                <p>Rajouri Garden Extension near Metro Station<br>Rajouri Garden, New Delhi, 110027<br>India</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-details">
+                                <h4>Phone Number</h4>
+                                <p>+91 87506 47806</p>
+                                <p>+91 72108 68744</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-details">
+                                <h4>Email Address</h4>
+                                <p>contact24by7tutorbazar@gmail.com</p>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <h4>Follow Us</h4>
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <div class="logo stacked-logo small">
+                    <img src="Tutor Bazar Logo.png" alt="Tutor Bazaar Logo" class="main-logo small-logo" />
+                    <span class="logo-text">Tutor Bazaar</span>
+                </div>
+                <p>Connecting students with qualified tutors for quality education through online and offline classes.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Home Tuition</a></li>
+                    <li><a href="#">Online Classes</a></li>
+                    <li><a href="#">Competitive Exams</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms &amp; Conditions</a></li>
+                    <li><a href="about.html#story">Our Story</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Tutor Bazaar. All rights reserved. <i class="fas fa-heart"></i></p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script src="index.js"></script>
+</body>
+</html>
