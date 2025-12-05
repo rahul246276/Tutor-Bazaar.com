@@ -1,94 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1"/>
-    <title>About - Tutor Bazaar</title>
-    <link rel="stylesheet" href="index.css"/>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Learn about Tutor Bazaar - Our story, mission, and commitment to connecting students with quality tutors.">
+    <title>About Us - Tutor Bazaar</title>
+    <link rel="stylesheet" href="index.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="Tutor Bazar Logo.png">
 </head>
 <body>
-    <header class="navbar">
+    <header class="navbar" id="navbar">
         <div class="container nav-container">
-            <a href="index.html" class="logo stacked-logo">
-                <img src="Tutor Bazar Logo.png" alt="Tutor Bazaar Logo" class="main-logo" />
-                <span class="logo-text">Tutor Bazaar</span>
+            <a href="index.html" class="logo" aria-label="Tutor Bazaar Home">
+                <div class="logo-wrapper">
+                    <img src="Tutor Bazar Logo.png" alt="Tutor Bazaar Logo" class="main-logo" width="55" height="55" />
+                    <div class="logo-text-container">
+                        <span class="logo-text">Tutor Bazaar</span>
+                        <span class="logo-tagline">Learn. Teach. Grow.</span>
+                    </div>
+                </div>
             </a>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html#home" class="nav-link">Home</a></li>
-                    <li><a href="about.html" class="nav-link active">About</a></li>
-                    <li><a href="index.html#features" class="nav-link">Features</a></li>
-                    <li><a href="privacy-policy.html" class="nav-link">Privacy</a></li>
-                    <li><a href="terms-conditions.html" class="nav-link">Terms</a></li>
+            <nav aria-label="Main Navigation">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html#home" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="about.html" class="nav-link active"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="index.html#features" class="nav-link"><i class="fas fa-star"></i> Features</a></li>
+                    <li><a href="index.html#subjects" class="nav-link"><i class="fas fa-book"></i> Subjects</a></li>
+                    <li><a href="index.html#testimonials" class="nav-link"><i class="fas fa-comment"></i> Testimonials</a></li>
+                    <li><a href="index.html#contact" class="nav-link"><i class="fas fa-phone"></i> Contact</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" id="moreInfoToggle" aria-expanded="false">
+                            <i class="fas fa-info-circle"></i> More Info <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+                        <ul class="dropdown-menu" id="moreInfoDropdown">
+                            <li><a href="membership.html"><i class="fas fa-crown"></i> Membership Plans</a></li>
+                            <li><a href="terms-conditions.html"><i class="fas fa-file-contract"></i> Terms & Conditions</a></li>
+                            <li><a href="privacy-policy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </nav>
             <div class="nav-actions">
-                <a class="btn btn-outline" href="index.html#contact">Contact</a>
-                <button class="mobile-menu" id="hamburger2" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+                <button class="btn btn-outline" onclick="window.location.href='index.html#contact'" aria-label="Find a tutor">
+                    <i class="fas fa-search"></i> Find Tutor
+                </button>
+                <button class="mobile-menu" id="hamburger2" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
     </header>
 
     <main>
-        <section id="story" class="section">
+        <section id="story" class="section" aria-label="Our story">
             <div class="container">
-                <div class="section-title"><h2>Our Story</h2><p class="section-subtitle">How Tutor Bazaar began</p></div>
+                <div class="section-title">
+                    <h2><i class="fas fa-book-open"></i> Our Story</h2>
+                    <p class="section-subtitle">How Tutor Bazaar began and our journey to make quality education accessible</p>
+                </div>
 
                 <div class="about-content">
                     <div class="about-text">
-                        <h3>Humble beginnings</h3>
+                        <h3>Humble Beginnings</h3>
 
-                        <p>Tutor Bazaar began with a simple idea — to bridge the gap between students and quality education.
-                        We noticed that many students struggle not because they lack potential, but because they lack the right guidance, the right mentor, and the right learning environment.</p>
+                        <p>
+                            Tutor Bazaar began with a simple idea — to bridge the gap between students seeking 
+                            quality education and dedicated tutors. We noticed that many students struggle not 
+                            because they lack potential, but because they lack the right guidance, the right mentor, 
+                            and the right learning environment.
+                        </p>
 
-                        <p>What started as a small initiative to help a few learners soon grew into a vision to impact thousands. We saw parents searching for trustworthy tutors, students looking for personal attention, and teachers wanting a platform to share their skills.</p>
+                        <p>
+                            What started as a small initiative to help a few learners soon grew into a vision to 
+                            impact thousands. We saw parents searching for trustworthy tutors, students looking for 
+                            personal attention, and teachers wanting a platform to share their skills.
+                        </p>
 
-                        <p>So, we decided to build a place where learning becomes personal, powerful, and accessible to everyone. Over time, Tutor Bazaar evolved into a complete education ecosystem — offering verified teachers, structured courses, personalized learning, and a platform that empowers both students and educators.</p>
+                        <p>
+                            So, we decided to build a place where learning becomes personal, powerful, and accessible 
+                            to everyone. Over time, Tutor Bazaar evolved into a complete education ecosystem — 
+                            offering verified teachers, structured courses, personalized learning, and a platform 
+                            that empowers both students and educators.
+                        </p>
 
-                        <p>But at our core, our purpose remains the same:</p>
-                        <p><strong>To make learning simple. To make teaching meaningful. To make the future brighter.</strong></p>
+                        <p><strong>But at our core, our purpose remains the same:</strong></p>
+                        <p style="font-size: 1.2rem; color: var(--primary); font-weight: 600;">
+                            To make learning simple. To make teaching meaningful. To make the future brighter.
+                        </p>
 
-                        <p>Our story starts in 2014 when our founders were also teachers and often encountered the problem of finding teaching job vacancies near their location. Soon they realized that this was not only their problem but a hectic process for many teachers. After speaking with parents, they learned that parents too were worried about finding an experienced and well-qualified teacher for their child. Students and parents were struggling to hire private tutors.</p>
+                        <h3 style="margin-top: 40px;">The Journey</h3>
 
-                        <p>It was at that moment our founders identified an opportunity to start a venture that would eliminate the unnecessary inconvenience faced by students, parents, and tutors. After months of market research and planning, TutorBazaar.com was founded in October 2018.</p>
+                        <p>
+                            Our story starts in 2014 when our founders were also teachers and often encountered 
+                            the problem of finding teaching job vacancies near their location. Soon they realized 
+                            that this was not only their problem but a hectic process for many teachers. After 
+                            speaking with parents, they learned that parents too were worried about finding an 
+                            experienced and well-qualified teacher for their child. Students and parents were 
+                            struggling to hire private tutors.
+                        </p>
 
-                        <p>TutorBazaar.com (also known as DeshRaj Enterprise / Dharm Singh Enterprise / Sahil Sagar Education) was started as an idea to narrow the gap between teachers who were struggling to find better tutoring jobs and students who were seeking home tutors. It paved a way for working professionals to take up part-time teaching after office hours and allowed housewives to earn by teaching part-time after completing household work.</p>
+                        <p>
+                            It was at that moment our founders identified an opportunity to start a venture that 
+                            would eliminate the unnecessary inconvenience faced by students, parents, and tutors. 
+                            After months of market research and planning, TutorBazaar.com was founded in October 2018.
+                        </p>
 
-                        <p>Sahil Sagar is our CEO/Founder. TutorBazaar.com grew from that early idea into the platform you see today — a journey built on passion, trust, and the belief that every student deserves the best education possible.</p>
+                        <p>
+                            TutorBazaar.com (also known as DeshRaj Enterprise / Dharm Singh Enterprise / Sahil 
+                            Sagar Education) was started as an idea to narrow the gap between teachers who were 
+                            struggling to find better tutoring jobs and students who were seeking home tutors. 
+                            It paved a way for working professionals to take up part-time teaching after office 
+                            hours and allowed housewives to earn by teaching part-time after completing household work.
+                        </p>
 
-                        <p>This is our story — a journey built on passion, trust, and the belief that every student deserves the best education possible.</p>
+                        <p>
+                            <strong>Sahil Sagar</strong> is our CEO/Founder. TutorBazaar.com grew from that early 
+                            idea into the platform you see today — a journey built on passion, trust, and the 
+                            belief that every student deserves the best education possible.
+                        </p>
 
-                        <a class="btn btn-primary" href="index.html#contact"><i class="fas fa-phone"></i> Get in touch</a>
+                        <p>
+                            This is our story — a journey built on passion, trust, and the belief that every 
+                            student deserves the best education possible.
+                        </p>
+
+                        <div style="margin-top: 40px;">
+                            <a class="btn btn-primary" href="index.html#contact" aria-label="Get in touch with us">
+                                <i class="fas fa-phone"></i> Get in Touch
+                            </a>
+                        </div>
                     </div>
 
                     <div class="about-image">
                         <div class="image-placeholder">
                             <i class="fas fa-seedling"></i>
-                            <p>Growing together</p>
+                            <p>Growing Together</p>
+                            <small>Building a brighter future through education</small>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Team -->
-        <section class="section">
+        <!-- Team Section -->
+        <section class="section" aria-label="Our team">
             <div class="container">
-                <div class="section-title"><h2>Our Team</h2><p class="section-subtitle">Small but committed</p></div>
+                <div class="section-title">
+                    <h2><i class="fas fa-users"></i> Our Team</h2>
+                    <p class="section-subtitle">Small but committed to making a big difference</p>
+                </div>
                 <div class="features-grid">
-                    <div class="feature-card"><div class="feature-icon"><i class="fas fa-user"></i></div><h3>All students and teachers are part of our team.</h3><p>Growing Team</p></div>
-                    <div class="feature-card"><div class="feature-icon"><i class="fas fa-user-tie"></i></div><h3>Support</h3><p>Customer success And life time Support </p></div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-user-graduate"></i></div>
+                        <h3>All students and teachers are part of our team.</h3>
+                        <p>We believe in growing together as a community of learners and educators.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                        <h3>24/7 Support</h3>
+                        <p>Customer success and lifetime support for all our members.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Passionate Team</h3>
+                        <p>Dedicated professionals committed to your educational success.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership Plans Section -->
+        <section id="membership-info" class="section" aria-label="Membership plans">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fas fa-crown"></i> Membership Plans</h2>
+                    <p class="section-subtitle">Choose a membership plan that matches your teaching goals and start getting quality leads</p>
+                </div>
+                <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                    <p style="margin-bottom: 30px; font-size: 1.1rem; color: var(--muted);">
+                        We offer flexible membership plans designed for tutors at every stage. From Silver to Diamond, 
+                        each plan includes verified leads, priority support, and features to help you grow your tutoring business.
+                    </p>
+                    <a href="membership.html" class="btn btn-primary" aria-label="View membership plans">
+                        <i class="fas fa-crown"></i> View Membership Plans
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terms & Conditions Section -->
+        <section id="terms-info" class="section" aria-label="Terms and conditions">
+            <div class="container">
+                <div class="section-title">
+                    <h2><i class="fas fa-file-contract"></i> Terms & Conditions</h2>
+                    <p class="section-subtitle">Understand our policies and guidelines for using Tutor Bazaar</p>
+                </div>
+                <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                    <p style="margin-bottom: 30px; font-size: 1.1rem; color: var(--muted);">
+                        Please review our Terms & Conditions to understand the rules and regulations 
+                        governing the use of our platform. We are committed to transparency and ensuring 
+                        a safe and fair environment for all users.
+                    </p>
+                    <a href="terms-conditions.html" class="btn btn-primary" aria-label="Read our terms and conditions">
+                        <i class="fas fa-file-contract"></i> Read Our Terms & Conditions
+                    </a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-bottom">
-                <p>&copy; <span id="year2"></span> Tutor Bazaar. All rights reserved.</p>
+    <footer class="footer" aria-label="Website footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <div class="logo stacked-logo small">
+                    <img src="Tutor Bazar Logo.png" alt="Tutor Bazaar Logo" class="main-logo small-logo" width="45" height="45" />
+                    <div class="logo-text-container">
+                        <span class="logo-text">Tutor Bazaar</span>
+                        <span class="logo-tagline">Learn. Teach. Grow.</span>
+                    </div>
+                </div>
+                <p>
+                    India's most trusted platform connecting students with qualified tutors 
+                    for quality education through online and offline classes.
+                </p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/people/Tutor-Bazaar" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook"></i></a>
+                    <a href="https://x.com/Tutorbazaar1" aria-label="Twitter/X" target="_blank" rel="noopener noreferrer"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.instagram.com/tutorbazaar/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@TutorBazaar" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                    <a href="https://wa.me/919205567844?text=Hello%20Tutor%20Bazaar%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+                </div>
             </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="index.html#features"><i class="fas fa-chevron-right"></i> Features</a></li>
+                    <li><a href="membership.html"><i class="fas fa-chevron-right"></i> Membership</a></li>
+                    <li><a href="index.html#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Home Tuition</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Online Classes</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Competitive Exams</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Language Coaching</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Skill Development</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal & Information</h4>
+                <ul>
+                    <li><a href="terms-conditions.html"><i class="fas fa-chevron-right"></i> Terms & Conditions</a></li>
+                    <li><a href="about.html#story"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+                    <li><a href="index.html#contact"><i class="fas fa-chevron-right"></i> Career Opportunities</a></li>
+                    <li><a href="index.html#contact"><i class="fas fa-chevron-right"></i> Partner with Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span id="year2"></span> Tutor Bazaar. All rights reserved. | 
+                <i class="fas fa-heart"></i> Made with passion for education | 
+                <a href="mailto:contact24by7tutorbazar@gmail.com" style="color: rgba(255,255,255,0.8);">Email Support</a>
+            </p>
         </div>
     </footer>
 
