@@ -177,7 +177,11 @@ function setupTestimonialsCarousel() {
 
     function updateCarousel() {
         if (carousel) {
-            carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+            // Calculate how many testimonials to show per view (3 on desktop, 2 on tablet, 1 on mobile)
+            const testimonialsPerView = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+            const testimonialWidth = 100 / testimonialsPerView;
+            const translateX = (currentIndex * testimonialWidth);
+            carousel.style.transform = `translateX(-${translateX}%)`;
             carousel.style.transition = 'transform 0.5s ease';
         }
         
@@ -191,8 +195,31 @@ function setupTestimonialsCarousel() {
         });
     }
 
+    // Function to update testimonial widths based on screen size
+    function updateTestimonialWidths() {
+        const testimonialsPerView = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+        const gap = 24;
+        const gapTotal = gap * (testimonialsPerView - 1);
+        const widthPercent = (100 - (gapTotal / carousel.offsetWidth * 100)) / testimonialsPerView;
+        
+        testimonials.forEach((testimonial) => {
+            if (window.innerWidth >= 1024) {
+                testimonial.style.minWidth = `calc(33.333% - ${gap * 2 / 3}px)`;
+                testimonial.style.width = `calc(33.333% - ${gap * 2 / 3}px)`;
+            } else if (window.innerWidth >= 768) {
+                testimonial.style.minWidth = `calc(50% - ${gap / 2}px)`;
+                testimonial.style.width = `calc(50% - ${gap / 2}px)`;
+            } else {
+                testimonial.style.minWidth = `calc(100% - ${gap}px)`;
+                testimonial.style.width = `calc(100% - ${gap}px)`;
+            }
+        });
+    }
+
     // Initialize carousel position
+    let resizeTimer;
     if (totalTestimonials > 0) {
+        updateTestimonialWidths();
         updateCarousel();
         
         // Ensure first testimonial is visible
@@ -203,24 +230,42 @@ function setupTestimonialsCarousel() {
         console.warn('No testimonials found');
     }
 
+    // Update widths on resize
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            updateTestimonialWidths();
+            const testimonialsPerView = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+            const maxIndex = Math.max(0, totalTestimonials - testimonialsPerView);
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+            updateCarousel();
+        }, 250);
+    });
+
     function goToSlide(index) {
-        currentIndex = index;
-        if (currentIndex < 0) currentIndex = totalTestimonials - 1;
-        if (currentIndex >= totalTestimonials) currentIndex = 0;
+        const testimonialsPerView = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+        const maxIndex = Math.max(0, totalTestimonials - testimonialsPerView);
+        currentIndex = Math.min(index, maxIndex);
+        if (currentIndex < 0) currentIndex = 0;
         updateCarousel();
     }
 
     function nextSlide() {
+        const testimonialsPerView = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+        const maxIndex = Math.max(0, totalTestimonials - testimonialsPerView);
         currentIndex++;
-        if (currentIndex >= totalTestimonials) currentIndex = 0;
+        if (currentIndex > maxIndex) currentIndex = 0;
         updateCarousel();
     }
 
     function prevSlide() {
+        const testimonialsPerView = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+        const maxIndex = Math.max(0, totalTestimonials - testimonialsPerView);
         currentIndex--;
-        if (currentIndex < 0) currentIndex = totalTestimonials - 1;
+        if (currentIndex < 0) currentIndex = maxIndex;
         updateCarousel();
     }
+
 
     if (nextBtn) {
         nextBtn.addEventListener('click', nextSlide);
